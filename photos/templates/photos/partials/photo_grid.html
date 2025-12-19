@@ -1,0 +1,23 @@
+{% for picture in page_obj %}
+<div class="photo-item" role="listitem">
+    <a href="{% url 'picture_detail' picture.id %}" 
+       aria-label="View {{ picture.filename }}{% if picture.campyear %} from {{ picture.campyear }}{% endif %}">
+        <img src="{{ picture.get_thumbnail_url }}" 
+             alt="{% if picture.credit %}Photo by {{ picture.credit }}{% else %}Camp photo{% endif %}{% if picture.campyear %} from {{ picture.campyear }}{% endif %}"
+             loading="lazy">
+        
+        {% if picture.is_video %}
+        <span class="video-badge" aria-label="Video">VIDEO</span>
+        {% endif %}
+        
+        <div class="overlay">
+            {% if picture.campyear %}{{ picture.campyear }}{% endif %}
+            {% if picture.campsession %} - {{ picture.campsession }}{% endif %}
+            {% if picture.credit %}<br>by {{ picture.credit }}{% endif %}
+        </div>
+    </a>
+</div>
+{% endfor %}
+
+{% include "photos/partials/infinite_scroll_trigger.html" %}
+

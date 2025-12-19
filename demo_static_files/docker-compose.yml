@@ -1,0 +1,26 @@
+# version: "3.9"
+
+# services:
+#   cwr-static:
+#     image: nginx:alpine
+#     container_name: cwr-static
+#     ports:
+#       - "8080:80"
+#     volumes:
+#       - .:/usr/share/nginx/html:ro
+#     # restart: unless-stopped
+# # then visit an image like http://localhost:8080/thumbnails/2000/alexCruz.jpg
+
+# version: "3.3"
+
+services:
+  cwr-static:
+    image: joseluisq/static-web-server:2-alpine
+    container_name: cwr-static
+    ports:
+      - 8080:80
+    environment:
+      - SERVER_ROOT=/var/public
+      - SERVER_DIRECTORY_LISTING=true
+    volumes:
+      - .:/var/public

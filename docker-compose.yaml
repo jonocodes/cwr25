@@ -1,0 +1,10 @@
+services:
+  web:
+    build:
+      context: .
+    ports:
+      - "80:80"
+      - "9000:9000"
+    volumes:
+      - .:/var/www/html/
+    network_mode: host

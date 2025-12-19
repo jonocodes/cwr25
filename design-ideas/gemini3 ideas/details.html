@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Details - Camp Winnarainbow</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: #f9fafb;
+            color: #1f2937;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            padding: 1.5rem 2rem;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: #111;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        @media (max-width: 800px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .image-wrapper {
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .main-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .info-panel {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 2rem;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .photographer {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            color: #4b5563;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e5e7eb;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-weight: 600;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: #f3f4f6;
+            padding: 0.4rem 0.8rem;
+            border-radius: 99px;
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        .description {
+            line-height: 1.6;
+            color: #4b5563;
+            margin-bottom: 2rem;
+        }
+
+        /* Rainbow accent */
+        .color-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="color-bar"></div>
+
+    <nav class="navbar">
+        <a href="#" class="back-btn" onclick="history.back()">
+            ← Back to Gallery
+        </a>
+    </nav>
+
+    <div class="container">
+        <div class="image-wrapper">
+            <img id="main-img" class="main-image" src="" alt="Camp Memory">
+        </div>
+
+        <aside class="info-panel">
+            <h1 id="photo-title">Magical Camp Moment</h1>
+
+            <div class="photographer">
+                <div class="avatar" style="background: #a7f3d0"></div>
+                <div>
+                    <div style="font-weight: 600">Sarah Snaps</div>
+                    <div style="font-size: 0.9rem">Camp Photographer</div>
+                </div>
+            </div>
+
+            <div class="description">
+                Captured during an amazing day at Camp Winnarainbow. The energy was incredible and everyone was having
+                the time of their lives!
+            </div>
+
+            <div class="stats">
+                <div>
+                    <div class="stat-label">Date</div>
+                    <div class="stat-value">July 15, 2025</div>
+                </div>
+                <div>
+                    <div class="stat-label">Location</div>
+                    <div class="stat-value">Main Lawn</div>
+                </div>
+                <div>
+                    <div class="stat-label">Views</div>
+                    <div class="stat-value">1,240</div>
+                </div>
+                <div>
+                    <div class="stat-label">Likes</div>
+                    <div class="stat-value">85 ❤️</div>
+                </div>
+            </div>
+
+            <div class="tags">
+                <span class="tag">#Summer2025</span>
+                <span class="tag">#Winnarainbow</span>
+                <span class="tag">#Friends</span>
+                <span class="tag">#Memories</span>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Simple script to populate image based on URL param
+        const params = new URLSearchParams(window.location.search);
+        const imgSrc = params.get('img');
+        const imgId = params.get('id');
+
+        if (imgSrc) {
+            document.getElementById('main-img').src = imgSrc;
+        } else {
+            // Fallback
+            document.getElementById('main-img').src = 'assets/rainbow_camp_1_1765919535349.png';
+        }
+
+        if (imgId) {
+            document.getElementById('photo-title').innerText = `Camp Memory #${imgId}`;
+        }
+    </script>
+
+</body>
+
+</html>

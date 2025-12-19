@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Rainbow Animated - Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif;
+            /* Full spectrum rainbow */
+            background: linear-gradient(135deg, 
+                #ff0000 0%,    /* Red */
+                #ff4500 7%,    /* Red-Orange */
+                #ff8c00 14%,   /* Orange */
+                #ffd700 21%,   /* Gold */
+                #ffff00 28%,   /* Yellow */
+                #adff2f 35%,   /* Yellow-Green */
+                #00ff00 42%,   /* Green */
+                #00fa9a 49%,   /* Spring Green */
+                #00ffff 56%,   /* Cyan */
+                #1e90ff 63%,   /* Blue */
+                #0000ff 70%,   /* Pure Blue */
+                #8a2be2 77%,   /* Blue-Violet */
+                #9400d3 84%,   /* Violet */
+                #ff00ff 91%,   /* Magenta */
+                #ff1493 100%   /* Pink */
+            );
+            background-size: 400% 400%;
+            animation: rainbowWave 15s ease infinite;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        
+        @keyframes rainbowWave {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Animated rainbow border */
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 25px;
+            padding: 4px;
+            background: linear-gradient(90deg, 
+                #ff0000, #ff8c00, #ffff00, #00ff00, 
+                #00ffff, #0000ff, #ff00ff, #ff0000);
+            background-size: 300% 100%;
+            animation: borderRainbow 4s linear infinite;
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+        }
+        
+        @keyframes borderRainbow {
+            to { background-position: 300% 0; }
+        }
+        
+        h1 {
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, 
+                #ff0000 0%,
+                #ff8c00 20%,
+                #ffff00 40%,
+                #00ff00 60%,
+                #0000ff 80%,
+                #9400d3 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbowText 3s linear infinite;
+        }
+        
+        @keyframes rainbowText {
+            to { background-position: 200% center; }
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            color: #666;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 25px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .results-count {
+            font-size: 1.3em;
+            font-weight: 700;
+            background: linear-gradient(90deg, 
+                #ff0000, #ff8c00, #ffff00, #00ff00, 
+                #00ffff, #0000ff, #9400d3, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbowText 4s linear infinite;
+        }
+        
+        .button {
+            background: linear-gradient(135deg, 
+                #ff0000, #ff8c00, #ffff00);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 140, 0, 0.5);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        .button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 140, 0, 0.7);
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .photo-item {
+            position: relative;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            aspect-ratio: 1;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Rainbow glow effect */
+        .photo-item::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, 
+                #ff0000, #ff8c00, #ffff00, #00ff00, 
+                #00ffff, #0000ff, #9400d3, #ff0000);
+            background-size: 400% 400%;
+            border-radius: 18px;
+            z-index: -1;
+            opacity: 0;
+            animation: rainbowSpin 6s linear infinite;
+            transition: opacity 0.3s;
+        }
+        
+        @keyframes rainbowSpin {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .photo-item:hover::before {
+            opacity: 0.8;
+        }
+        
+        .photo-item:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            z-index: 10;
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .photo-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, 
+                rgba(0, 0, 0, 0.9) 0%,
+                rgba(0, 0, 0, 0.7) 50%,
+                transparent 100%);
+            color: white;
+            padding: 25px 15px 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.95em;
+            font-weight: 600;
+        }
+        
+        .photo-item:hover .overlay {
+            opacity: 1;
+        }
+        
+        .video-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ff0000, #ff8c00, #ffff00);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.75em;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+            letter-spacing: 1.5px;
+            animation: pulse 2s ease infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin: 60px 0 30px;
+            flex-wrap: wrap;
+        }
+        
+        .pagination a,
+        .pagination span {
+            padding: 12px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #333;
+            background: rgba(255, 255, 255, 0.95);
+            transition: all 0.3s;
+            font-weight: 700;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .pagination a:hover {
+            background: linear-gradient(135deg, 
+                #00ff00, #00ffff, #0000ff);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 255, 255, 0.5);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .pagination .current {
+            background: linear-gradient(135deg, 
+                #ff0000, #ffff00, #00ff00, #00ffff, #0000ff);
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .search-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Camp Winnarainbow</h1>
+            <div class="subtitle">🌈 PICTURE ARCHIVE 🌈</div>
+        </header>
+        
+        <div class="search-header">
+            <p class="results-count">
+                Viewing 1-20 of 6,338 photos
+            </p>
+            <a href="#" class="button">← BACK TO SEARCH</a>
+        </div>
+        
+        <div class="photo-grid">
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/ff0000/ffffff?text=2007" alt="Camp photo">
+                <div class="overlay">
+                    2007 - Session A<br>by John Doe
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/ff8c00/ffffff?text=2008" alt="Camp photo">
+                <span class="video-badge">VIDEO</span>
+                <div class="overlay">
+                    2008 - Session B<br>by Jane Smith
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/ffff00/333333?text=2009" alt="Camp photo">
+                <div class="overlay">
+                    2009 - Session C<br>by Bob Johnson
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/00ff00/333333?text=2010" alt="Camp photo">
+                <div class="overlay">
+                    2010 - Session A<br>by Alice Brown
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/00ffff/333333?text=2005" alt="Camp photo">
+                <div class="overlay">
+                    2005 - Session D<br>by Charlie Davis
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/0000ff/ffffff?text=2006" alt="Camp photo">
+                <div class="overlay">
+                    2006 - Session B<br>by Diana Wilson
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/9400d3/ffffff?text=2004" alt="Camp photo">
+                <div class="overlay">
+                    2004 - Session C<br>by Emily Chen
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/ff00ff/ffffff?text=2003" alt="Camp photo">
+                <div class="overlay">
+                    2003 - Session A<br>by Frank Miller
+                </div>
+            </div>
+        </div>
+        
+        <nav class="pagination">
+            <span style="opacity: 0.4;">« First</span>
+            <span style="opacity: 0.4;">‹ Previous</span>
+            <span class="current">Page 1 of 317</span>
+            <a href="#">Next ›</a>
+            <a href="#">Last »</a>
+        </nav>
+    </div>
+</body>
+</html>
+

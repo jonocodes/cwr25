@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camp Winnarainbow - Polaroids</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
+
+        body {
+            background-color: #fafafa;
+            background-image: radial-gradient(#ddd 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Caveat', cursive;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            color: #444;
+        }
+
+        .search-area input {
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            width: 300px;
+        }
+
+        .desk {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: flex;
+            /* Flex wrap for scattered look */
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 50px 15px;
+            box-shadow: 2px 5px 15px rgba(0, 0, 0, 0.15);
+            width: 280px;
+            transition: transform 0.3s, z-index 0s;
+            position: relative;
+            cursor: move;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            z-index: 50;
+            box-shadow: 5px 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            filter: sepia(20%) contrast(1.1);
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 1.5rem;
+            color: #333;
+            transform: rotate(-1deg);
+        }
+
+        .loader {
+            width: 100%;
+            text-align: center;
+            padding: 2rem;
+            font-size: 2rem;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Camp Winnarainbow 📸</h1>
+        <div class="search-area">
+            <input type="text" placeholder="Search the shoebox...">
+        </div>
+    </header>
+
+    <div class="desk" id="desk">
+        <!-- Polaroids go here -->
+    </div>
+    <div class="loader" id="loader">Developing...</div>
+
+    <script>
+        const desk = document.getElementById('desk');
+        const loader = document.getElementById('loader');
+
+        const baseImages = [
+            '../assets/rainbow_camp_1_1765919535349.png',
+            '../assets/rainbow_camp_2_1765919549107.png',
+            '../assets/rainbow_camp_3_1765919561816.png'
+        ];
+
+        const captions = ['Best Summer!', 'Rainbows', 'Fun times', 'So happy', 'Miss this', 'Camp 2025'];
+
+        function createPolaroid(imgSrc, id) {
+            const div = document.createElement('div');
+            div.className = 'polaroid';
+            div.onclick = () => window.location.href = `details_polaroid.html?img=${encodeURIComponent('assets/rainbow_camp_vertical.png')}&id=${id}`;
+
+            // Random rotation for scattered look
+            const rot = Math.random() * 20 - 10; // -10 to 10 deg
+            div.style.transform = `rotate(${rot}deg)`;
+
+            div.innerHTML = `
+            <img src="${imgSrc}" loading="lazy">
+            <div class="caption">${captions[Math.floor(Math.random() * captions.length)]}</div>
+        `;
+            return div;
+        }
+
+        function loadMore() {
+            // Simulate loading
+            setTimeout(() => {
+                for (let i = 0; i < 9; i++) {
+                    desk.appendChild(createPolaroid(baseImages[Math.floor(Math.random() * baseImages.length)], desk.children.length + 1));
+                }
+            }, 500);
+        }
+
+        loadMore();
+
+        const obs = new IntersectionObserver(e => {
+            if (e[0].isIntersecting) loadMore();
+        }, { rootMargin: '200px' });
+        obs.observe(loader);
+
+    </script>
+
+</body>
+
+</html>

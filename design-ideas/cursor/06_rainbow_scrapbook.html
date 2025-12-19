@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainbow Scrapbook Theme - Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', 'Courier', monospace;
+            background: linear-gradient(180deg, 
+                #ff0000 0%,
+                #ff7f00 14%,
+                #ffff00 28%,
+                #00ff00 42%,
+                #0000ff 57%,
+                #4b0082 71%,
+                #9400d3 85%,
+                #ff0000 100%);
+            background-size: 100% 200%;
+            animation: rainbowScroll 20s linear infinite;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        
+        @keyframes rainbowScroll {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 0% 100%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(90deg, 
+                #ff0000, #ff7f00, #ffff00, #00ff00, 
+                #0000ff, #4b0082, #9400d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Brush Script MT', cursive;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+            animation: rainbowShift 3s ease infinite;
+        }
+        
+        @keyframes rainbowShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(30deg); }
+        }
+        
+        .search-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .results-count {
+            font-size: 1.2em;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, 
+                #ff0000, #ff7f00, #ffff00, #00ff00, 
+                #0000ff, #4b0082, #9400d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .button {
+            background: linear-gradient(135deg, 
+                #ff0000, #ff7f00, #ffff00);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 127, 0, 0.4);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 127, 0, 0.6);
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .photo-item {
+            position: relative;
+            background: white;
+            padding: 15px 15px 60px;
+            box-shadow: 
+                0 4px 6px rgba(0, 0, 0, 0.1),
+                0 10px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        /* Rainbow border for each item */
+        .photo-item:nth-child(7n+1) { border: 5px solid #ff0000; }
+        .photo-item:nth-child(7n+2) { border: 5px solid #ff7f00; }
+        .photo-item:nth-child(7n+3) { border: 5px solid #ffff00; }
+        .photo-item:nth-child(7n+4) { border: 5px solid #00ff00; }
+        .photo-item:nth-child(7n+5) { border: 5px solid #0000ff; }
+        .photo-item:nth-child(7n+6) { border: 5px solid #4b0082; }
+        .photo-item:nth-child(7n+7) { border: 5px solid #9400d3; }
+        
+        .photo-item:nth-child(odd) { transform: rotate(-2deg); }
+        .photo-item:nth-child(even) { transform: rotate(2deg); }
+        
+        .photo-item:hover {
+            transform: rotate(0deg) scale(1.08) translateY(-10px);
+            box-shadow: 
+                0 15px 30px rgba(0, 0, 0, 0.25),
+                0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+        
+        .photo-item img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            border-radius: 3px;
+        }
+        
+        .photo-caption {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            color: #333;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        /* Colorful tape effect at top */
+        .photo-item::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-5deg);
+            width: 50px;
+            height: 18px;
+            border-radius: 2px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+            opacity: 0.7;
+        }
+        
+        .photo-item:nth-child(7n+1)::before { background: rgba(255, 0, 0, 0.5); }
+        .photo-item:nth-child(7n+2)::before { background: rgba(255, 127, 0, 0.5); }
+        .photo-item:nth-child(7n+3)::before { background: rgba(255, 255, 0, 0.5); }
+        .photo-item:nth-child(7n+4)::before { background: rgba(0, 255, 0, 0.5); }
+        .photo-item:nth-child(7n+5)::before { background: rgba(0, 0, 255, 0.5); }
+        .photo-item:nth-child(7n+6)::before { background: rgba(75, 0, 130, 0.5); }
+        .photo-item:nth-child(7n+7)::before { background: rgba(148, 0, 211, 0.5); }
+        
+        .video-badge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: linear-gradient(135deg, #ff0000, #ff7f00);
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.7em;
+            font-weight: bold;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transform: rotate(-8deg);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 60px 0 20px;
+            flex-wrap: wrap;
+        }
+        
+        .pagination a,
+        .pagination span {
+            padding: 10px 18px;
+            text-decoration: none;
+            color: #333;
+            background: rgba(255, 255, 255, 0.9);
+            font-weight: bold;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .pagination a:hover {
+            background: linear-gradient(135deg, #ff7f00, #ffff00);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 127, 0, 0.4);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .pagination .current {
+            background: linear-gradient(135deg, #00ff00, #0000ff);
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌈 Camp Winnarainbow Memories 🌈</h1>
+        </header>
+        
+        <div class="search-header">
+            <p class="results-count">
+                ~ Viewing 1-20 of 6,338 rainbow memories ~
+            </p>
+            <a href="#" class="button">← Back to Search</a>
+        </div>
+        
+        <div class="photo-grid">
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/ff0000/ffffff?text=Camp" alt="Camp photo">
+                <div class="photo-caption">
+                    Summer 2007<br>Session A ❤️
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/ff7f00/ffffff?text=Fun" alt="Camp photo">
+                <span class="video-badge">VIDEO</span>
+                <div class="photo-caption">
+                    2008 - Session B<br>Best times! 🧡
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/ffff00/333333?text=Joy" alt="Camp photo">
+                <div class="photo-caption">
+                    Sunshine Days<br>2009 💛
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/00ff00/333333?text=Love" alt="Camp photo">
+                <div class="photo-caption">
+                    2010 - Session A<br>Forever friends 💚
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/0000ff/ffffff?text=Magic" alt="Camp photo">
+                <div class="photo-caption">
+                    2005 Magic<br>Session D 💙
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/4b0082/ffffff?text=Dreams" alt="Camp photo">
+                <div class="photo-caption">
+                    2006 Adventures<br>Session B 💜
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/9400d3/ffffff?text=Yay" alt="Camp photo">
+                <div class="photo-caption">
+                    Violet Skies<br>2003 🦄
+                </div>
+            </div>
+        </div>
+        
+        <nav class="pagination">
+            <span style="opacity: 0.4;">« First</span>
+            <span style="opacity: 0.4;">‹ Previous</span>
+            <span class="current">Page 1 of 317</span>
+            <a href="#">Next ›</a>
+            <a href="#">Last »</a>
+        </nav>
+    </div>
+</body>
+</html>
+

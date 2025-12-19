@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polaroid Details - Camp Winnarainbow</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
+
+        body {
+            background-color: #222;
+            /* Dark room effect */
+            font-family: 'Caveat', cursive;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 20px 20px 80px 20px;
+            max-width: 400px;
+            width: fit-content;
+            margin: 0 auto;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            transform: rotate(2deg);
+            position: relative;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 75vh;
+            width: auto;
+            display: block;
+            filter: contrast(1.1);
+        }
+
+        .note {
+            position: absolute;
+            bottom: 25px;
+            width: 100%;
+            text-align: center;
+            font-size: 2rem;
+            left: 0;
+            color: #333;
+        }
+
+        .close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            font-size: 2rem;
+            text-decoration: none;
+            font-family: sans-serif;
+            opacity: 0.5;
+        }
+
+        .close:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="list_polaroid.html" class="close">✕</a>
+    <div class="polaroid">
+        <img id="img" src="assets/rainbow_camp_vertical.png">
+        <div class="note">Unforgettable!</div>
+    </div>
+    <script>
+        // const p = new URLSearchParams(window.location.search);
+        // document.getElementById('img').src = p.get('img') || '';
+    </script>
+</body>
+
+</html>

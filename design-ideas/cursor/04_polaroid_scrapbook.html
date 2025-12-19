@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polaroid Scrapbook Theme - Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', 'Courier', monospace;
+            background: #f4e5d3;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4b896' fill-opacity='0.2'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        h1 {
+            font-size: 3em;
+            color: #5d4e37;
+            font-family: 'Brush Script MT', cursive;
+            text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+        }
+        
+        .search-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .results-count {
+            font-size: 1.2em;
+            color: #5d4e37;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .button {
+            background: #8b7355;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 3px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+            box-shadow: 0 3px 0 #5d4e37;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #5d4e37;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .photo-item {
+            position: relative;
+            background: white;
+            padding: 15px 15px 60px;
+            box-shadow: 
+                0 4px 6px rgba(0, 0, 0, 0.1),
+                0 10px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .photo-item:nth-child(1) { transform: rotate(-2deg); }
+        .photo-item:nth-child(2) { transform: rotate(3deg); }
+        .photo-item:nth-child(3) { transform: rotate(-1deg); }
+        .photo-item:nth-child(4) { transform: rotate(2deg); }
+        .photo-item:nth-child(5) { transform: rotate(-3deg); }
+        .photo-item:nth-child(6) { transform: rotate(1deg); }
+        
+        .photo-item:hover {
+            transform: rotate(0deg) scale(1.05) translateY(-10px);
+            box-shadow: 
+                0 15px 30px rgba(0, 0, 0, 0.2),
+                0 20px 40px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+        }
+        
+        .photo-item img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            filter: sepia(0.15) contrast(1.1);
+        }
+        
+        .photo-caption {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            color: #5d4e37;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .photo-item::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 20px;
+            background: rgba(139, 115, 85, 0.3);
+            border-radius: 3px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-badge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: #d4af37;
+            color: #5d4e37;
+            padding: 5px 10px;
+            font-size: 0.7em;
+            font-weight: bold;
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transform: rotate(-5deg);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 60px 0 20px;
+            flex-wrap: wrap;
+        }
+        
+        .pagination a,
+        .pagination span {
+            padding: 10px 18px;
+            text-decoration: none;
+            color: #5d4e37;
+            background: rgba(255, 255, 255, 0.8);
+            font-weight: bold;
+            border-radius: 3px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+        }
+        
+        .pagination a:hover {
+            background: #8b7355;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .pagination .current {
+            background: #8b7355;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Camp Memories Scrapbook</h1>
+        </header>
+        
+        <div class="search-header">
+            <p class="results-count">
+                ~ Viewing 1-20 of 6,338 precious memories ~
+            </p>
+            <a href="#" class="button">← Back to Search</a>
+        </div>
+        
+        <div class="photo-grid">
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/8b7355/ffffff?text=Summer+07" alt="Camp photo">
+                <div class="photo-caption">
+                    Summer 2007<br>Session A
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/d4af37/333333?text=Fun+Times" alt="Camp photo">
+                <span class="video-badge">VIDEO</span>
+                <div class="photo-caption">
+                    2008 - Session B<br>Such fun!
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/5d4e37/ffffff?text=Camp+09" alt="Camp photo">
+                <div class="photo-caption">
+                    Best summer ever<br>2009
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/8b7355/ffffff?text=Memories" alt="Camp photo">
+                <div class="photo-caption">
+                    2010 - Session A<br>Forever friends
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/d4af37/333333?text=Joy" alt="Camp photo">
+                <div class="photo-caption">
+                    2005 Magic<br>Session D
+                </div>
+            </div>
+            
+            <div class="photo-item">
+                <img src="https://via.placeholder.com/300/5d4e37/ffffff?text=Love" alt="Camp photo">
+                <div class="photo-caption">
+                    2006 Adventures<br>Session B
+                </div>
+            </div>
+        </div>
+        
+        <nav class="pagination">
+            <span style="opacity: 0.4;">« First</span>
+            <span style="opacity: 0.4;">‹ Previous</span>
+            <span class="current">Page 1 of 317</span>
+            <a href="#">Next ›</a>
+            <a href="#">Last »</a>
+        </nav>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camp Winnarainbow - Pastel Postcards</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+
+        :root {
+            --bg-color: #fdfbf7;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: radial-gradient(circle at center, #fff 0%, #fdfbf7 100%);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 0 0 1rem 0;
+            color: #555;
+            letter-spacing: -1px;
+        }
+
+        h1 span {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        h1 span:hover {
+            transform: translateY(-5px);
+        }
+
+        .search {
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .search input:focus {
+            outline: none;
+            border-color: #ffd1dc;
+            /* light pink */
+            box-shadow: 0 4px 20px rgba(255, 209, 220, 0.4);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1rem 1rem 2.5rem 1rem;
+            /* Extra bottom padding like a postcard */
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+            transform-origin: center bottom;
+        }
+
+        .card:hover {
+            transform: scale(1.03) rotate(1deg);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+        }
+
+        /* Pastel variants defined as classes */
+        .card.p-pink {
+            background-color: #fff0f3;
+        }
+
+        .card.p-blue {
+            background-color: #e0faff;
+        }
+
+        .card.p-green {
+            background-color: #f0fff4;
+        }
+
+        .card.p-yellow {
+            background-color: #fffbea;
+        }
+
+        .card.p-purple {
+            background-color: #faf5ff;
+        }
+
+        .card-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 2px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: block;
+        }
+
+        .card-caption {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #888;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .loader {
+            text-align: center;
+            padding: 4rem;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .loader.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>
+            <span style="color:#ffadad">C</span><span style="color:#ffd6a5">a</span><span
+                style="color:#fdffb6">m</span><span style="color:#caffbf">p</span>
+            <span style="color:#9bf6ff">W</span><span style="color:#a0c4ff">i</span><span
+                style="color:#bdb2ff">n</span><span style="color:#ffc6ff">n</span><span
+                style="color:#fffffc">a</span><span style="color:#ffadad">r</span><span
+                style="color:#ffd6a5">a</span><span style="color:#fdffb6">i</span><span
+                style="color:#caffbf">n</span><span style="color:#9bf6ff">b</span><span
+                style="color:#a0c4ff">o</span><span style="color:#bdb2ff">w</span>
+        </h1>
+        <div class="search">
+            <input type="text" placeholder="Search memories...">
+        </div>
+    </header>
+
+    <div class="grid" id="grid"></div>
+    <div class="loader" id="loader">Loading...</div>
+
+    <script>
+        const grid = document.getElementById('grid');
+        const loader = document.getElementById('loader');
+
+        const baseImages = [
+            '../assets/rainbow_camp_1_1765919535349.png',
+            '../assets/rainbow_camp_2_1765919549107.png',
+            '../assets/rainbow_camp_3_1765919561816.png'
+        ];
+
+        const pastelClasses = ['p-pink', 'p-blue', 'p-green', 'p-yellow', 'p-purple'];
+        const captions = ['Summer Days', 'Best Friends', 'Lake Vibes', 'Sunny Afternoon', 'Campfire Stories'];
+
+        function createCard(imgSrc, i) {
+            const div = document.createElement('div');
+            const pClass = pastelClasses[Math.floor(Math.random() * pastelClasses.length)];
+            div.className = `card ${pClass}`;
+            div.onclick = () => window.location.href = `details_pastel.html?img=${encodeURIComponent('assets/rainbow_camp_vertical.png')}&id=${i + 1}`;
+
+            div.innerHTML = `
+            <img src="${imgSrc}" class="card-img" loading="lazy">
+            <div class="card-caption">${captions[Math.floor(Math.random() * captions.length)]}</div>
+        `;
+            return div;
+        }
+
+        function addItems(count = 12) {
+            loader.classList.add('visible');
+            setTimeout(() => {
+                for (let i = 0; i < count; i++) {
+                    const src = baseImages[Math.floor(Math.random() * baseImages.length)];
+                    grid.appendChild(createCard(src, i));
+                }
+                loader.classList.remove('visible');
+            }, 500);
+        }
+
+        addItems(15);
+
+        const observer = new IntersectionObserver(e => {
+            if (e[0].isIntersecting) addItems(9);
+        }, { rootMargin: '100px' });
+        observer.observe(loader);
+    </script>
+
+</body>
+
+</html>

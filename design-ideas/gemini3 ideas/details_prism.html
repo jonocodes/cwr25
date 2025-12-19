@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Details - Camp Winnarainbow</title>
+    <style>
+        :root {
+            --bg-color: #f9fafb;
+            --text-color: #1f2937;
+            --prism-gradient: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        header {
+            background: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: black;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .image-box {
+            position: relative;
+            padding: 5px;
+            background: var(--prism-gradient);
+            border-radius: 15px;
+        }
+
+        .main-img {
+            display: block;
+            max-width: 100%;
+            max-height: 80vh;
+            width: auto;
+            margin: 0 auto;
+            border-radius: 12px;
+            background: white;
+            border: 5px solid white;
+        }
+
+        .info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: var(--prism-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tags {
+            margin-top: 1rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 12px;
+            margin-right: 5px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="list_prism.html" class="back-btn">← Back</a>
+        <div style="font-weight:800; text-transform:uppercase;">Camp Winnarainbow details</div>
+    </header>
+
+    <div class="container">
+        <div class="image-box">
+            <img id="img" class="main-img" src="assets/rainbow_camp_vertical.png">
+        </div>
+        <div class="info">
+            <h1>Prismatic Memory</h1>
+            <p>A beautiful moment captured in the spectrum of light. This photo represents the clear and vibrant spirit
+                of Camp Winnarainbow.</p>
+            <div class="tags">
+                <span class="tag">#Prism</span>
+                <span class="tag">#Light</span>
+                <span class="tag">#CampLife</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // const p = new URLSearchParams(window.location.search);
+        // document.getElementById('img').src = p.get('img') || '';
+    </script>
+
+</body>
+
+</html>

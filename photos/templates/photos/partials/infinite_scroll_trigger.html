@@ -1,0 +1,15 @@
+{% if page_obj.has_next %}
+<div id="infinite-scroll-trigger"
+     hx-get="{% url 'search' %}?{% for key, value in search_params.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}"
+     hx-trigger="revealed"
+     hx-swap="outerHTML">
+    <div class="loading-indicator">
+        <p>Loading more photos...</p>
+    </div>
+</div>
+{% else %}
+<div class="end-of-results">
+    <p>🎉 That's all the photos! ({{ total_count }} total)</p>
+</div>
+{% endif %}
+

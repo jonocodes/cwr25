@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camp Winnarainbow - Vibrant Masonry</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap');
+
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-yellow: #ccff00;
+            --neon-cyan: #00ffff;
+            --deep-purple: #1a0b2e;
+            --card-offset: 10px;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            background-color: var(--deep-purple);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Bold Header */
+        header {
+            padding: 2rem;
+            background: black;
+            border-bottom: 4px solid var(--neon-pink);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: white;
+            /* Glitch effect concept */
+            text-shadow: 2px 2px var(--neon-pink), -2px -2px var(--neon-cyan);
+            letter-spacing: 2px;
+        }
+
+        .search-box {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            width: 300px;
+            transition: all 0.2s;
+        }
+
+        .search-box:focus {
+            background: white;
+            color: black;
+            outline: none;
+            box-shadow: 5px 5px var(--neon-yellow);
+            transform: translate(-5px, -5px);
+        }
+
+        /* Masonry Grid */
+        .gallery-container {
+            max-width: 1600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .masonry-grid {
+            column-count: 4;
+            column-gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            position: relative;
+            background: black;
+            border: 2px solid transparent;
+            /* Brutalist style */
+        }
+
+        .masonry-item:hover {
+            z-index: 10;
+        }
+
+        .masonry-item img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(20%);
+            transition: filter 0.3s;
+        }
+
+        .masonry-item:hover img {
+            filter: grayscale(0%);
+        }
+
+        /* Hover Overlay */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+        }
+
+        .masonry-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay-title {
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .masonry-item:hover .overlay-title {
+            transform: translateY(0);
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--neon-yellow);
+            color: black;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 0.2rem 0.6rem;
+            margin-right: 0.3rem;
+            transform: translateY(20px);
+            transition: transform 0.3s 0.1s;
+        }
+
+        .masonry-item:hover .tag {
+            transform: translateY(0);
+        }
+
+        /* Color variants for tags */
+        .tag.pink {
+            background: var(--neon-pink);
+            color: white;
+        }
+
+        .tag.cyan {
+            background: var(--neon-cyan);
+        }
+
+        /* Loader */
+        .loader {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 4rem;
+            opacity: 0;
+        }
+
+        .loader.visible {
+            opacity: 1;
+        }
+
+        .bar {
+            width: 20px;
+            height: 60px;
+            background: var(--neon-pink);
+            animation: pulse 0.6s infinite alternate;
+        }
+
+        .bar:nth-child(2) {
+            background: var(--neon-yellow);
+            animation-delay: 0.2s;
+        }
+
+        .bar:nth-child(3) {
+            background: var(--neon-cyan);
+            animation-delay: 0.4s;
+        }
+
+        @keyframes pulse {
+            to {
+                height: 20px;
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">CAMP<span style="color:var(--neon-yellow)">//</span>WINNARAINBOW</div>
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="SEARCH_PHOTOS_">
+        </div>
+    </header>
+
+    <div class="gallery-container">
+        <div class="masonry-grid" id="gallery">
+            <!-- Content -->
+        </div>
+
+        <div class="loader" id="loader">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </div>
+
+    <script>
+        const gallery = document.getElementById('gallery');
+        const loader = document.getElementById('loader');
+
+        const baseImages = [
+            '../assets/rainbow_camp_1_1765919535349.png',
+            '../assets/rainbow_camp_2_1765919549107.png',
+            '../assets/rainbow_camp_3_1765919561816.png'
+        ];
+
+        // To simulate masonry with different heights using same images, 
+        // we'll just vary the container aspect ratio slightly if we could, 
+        // but since we are using square images, we'll keep it simple or 
+        // let the CSS assume they are squares.
+
+        function createMasonryItem(imgSrc, index) {
+            const item = document.createElement('div');
+            item.className = 'masonry-item';
+            item.onclick = () => window.location.href = `details_vibrant.html?img=${encodeURIComponent('assets/rainbow_camp_vertical.png')}&id=${index + 1}`;
+
+            // Random height multiplier (fake aspect ratio difference)
+            // Note: For real images this would be natural. Here we force it.
+            const heightVar = 0.8 + Math.random() * 0.6; // 0.8 to 1.4x
+
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            // We can't easily change aspect ratio of the img tag src without object-fit, 
+            // but masonry usually respects natural height.
+            // Let's just use the images as is for valid masonry (all square) or use container heights?
+            // Since input images are square, masonry just looks like a grid.
+            // Let's simulate different crops.
+
+            // Actually simplest "fun" way: random vertical padding on a wrapper?
+            // Or just let them be square. The column gap makes it look good anyway.
+            // Let's keep it simple: Just square images, but they flow in columns.
+
+            const overlay = document.createElement('div');
+            overlay.className = 'overlay';
+
+            const title = document.createElement('div');
+            title.className = 'overlay-title';
+            title.innerText = `Moment #${index + 1}`;
+
+            const tagsDiv = document.createElement('div');
+            tagsDiv.className = 'tags';
+            tagsDiv.innerHTML = `
+            <span class="tag ${Math.random() > 0.5 ? 'pink' : ''}">#SUMMER</span>
+            <span class="tag ${Math.random() > 0.5 ? 'cyan' : ''}">#FUN</span>
+        `;
+
+            overlay.appendChild(title);
+            overlay.appendChild(tagsDiv);
+
+            item.appendChild(img);
+            item.appendChild(overlay);
+
+            return item;
+        }
+
+        function loadMoreImages(count = 16) {
+            loader.classList.add('visible');
+            setTimeout(() => {
+                for (let i = 0; i < count; i++) {
+                    const randomImg = baseImages[Math.floor(Math.random() * baseImages.length)];
+                    const card = createMasonryItem(randomImg, gallery.children.length);
+                    gallery.appendChild(card);
+                }
+                loader.classList.remove('visible');
+            }, 600);
+        }
+
+        loadMoreImages(20);
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) loadMoreImages(12);
+        }, { rootMargin: '200px' });
+        observer.observe(loader);
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibrant Details - Camp Winnarainbow</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap');
+
+        body {
+            background-color: #1a0b2e;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .layout {
+            display: flex;
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            padding: 2rem;
+        }
+
+        .img-col {
+            flex: 1;
+        }
+
+        .img-col img {
+            max-width: 100%;
+            max-height: 90vh;
+            width: auto;
+            display: block;
+            margin: 0 auto;
+            border: 4px solid #ccff00;
+            filter: grayscale(100%);
+            transition: filter 0.5s;
+        }
+
+        .img-col img:hover {
+            filter: grayscale(0%);
+        }
+
+        .info-col {
+            flex: 0.6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .back {
+            color: #00ffff;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1;
+            margin: 0;
+            text-transform: uppercase;
+            color: #ff00ff;
+        }
+
+        .meta {
+            border-top: 2px solid #ccff00;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            font-family: monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <div class="img-col">
+            <img id="img" src="assets/rainbow_camp_vertical.png">
+        </div>
+        <div class="info-col">
+            <a href="list_vibrant.html" class="back">
+                < BACK_GRID</a>
+                    <h1>Electric<br>Memory<br>#<span id="id">01</span></h1>
+                    <div class="meta">
+                        STATUS: ARCHIVED<br>
+                        VIBE: MAXIMUM<br>
+                        CAMP: WINNARAINBOW
+                    </div>
+        </div>
+    </div>
+    <script>
+        const p = new URLSearchParams(window.location.search);
+        // document.getElementById('img').src = p.get('img') || '';
+        document.getElementById('id').innerText = (p.get('id') || '01').padStart(2, '0');
+    </script>
+</body>
+
+</html>

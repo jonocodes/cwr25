@@ -1,0 +1,128 @@
+{% extends "photos/base.html" %}
+
+{% block extra_css %}
+<style>
+    .login-box {
+        max-width: 600px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .two-column-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin: 30px 0;
+        align-items: start;
+    }
+    
+    .question-box {
+        background: #f8f8f8;
+        padding: 30px;
+        border-radius: 8px;
+        margin: 30px 0;
+        border: 2px solid #e74c3c;
+    }
+    
+    .question-text {
+        font-size: 1.3em;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    
+    .answer-input {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    .welcome-text {
+        margin: 30px 0;
+        line-height: 1.8;
+    }
+    
+    .slideshow {
+        margin: 30px 0;
+        text-align: center;
+    }
+    
+    .slideshow img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    @media (max-width: 968px) {
+        .two-column-layout {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        .featured-image {
+            position: static;
+            order: -1;
+        }
+    }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class>
+    <!-- <h2>Welcome to the Winnapedia!</h2> -->
+    
+    <div class="two-column-layout">
+
+        <div>
+        <div class="welcome-text">
+            <p>This site is intended for campers and staff who have been to Winnarainbow. The official Camp Winnarainbow website can be found at 
+            <a href="http://www.campwinnarainbow.org" target="_blank" rel="noopener">campwinnarainbow.org</a>. Please answer the following camp trivia question to enter.
+            </p>
+        </div>
+
+
+        <div class="question-box">
+            {% if error %}
+            <div class="error" role="alert">
+                {{ error }}
+            </div>
+            {% endif %}
+            
+            <form method="get" action="{% url 'login' %}">
+                <input type="hidden" name="id" value="{{ question.id }}">
+                
+                <label for="answer" class="question-text">
+                    {{ question_text }}
+                </label>
+                
+                <div class="answer-input">
+                    <input 
+                        type="text" 
+                        id="answer" 
+                        name="answer" 
+                        required 
+                        autofocus
+                        aria-required="true"
+                        aria-label="Your answer to the trivia question"
+                    >
+                </div>
+                
+                <button type="submit" style="margin-top: 20px;">Enter</button>
+            </form>
+        </div>
+</div>
+
+        
+        {% if photos %}
+        <div class="slideshow">
+            <img src="{{ photos.0.get_photo_url }}" alt="Camp photo from archive" loading="lazy">
+        </div>
+        {% endif %}
+        
+
+    </div>
+
+    
+</div>
+{% endblock %}
+

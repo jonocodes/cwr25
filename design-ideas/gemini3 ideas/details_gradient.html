@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient Details - Camp Winnarainbow</title>
+    <style>
+        body {
+            background: black;
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .background-blur {
+            position: absolute;
+            inset: -20px;
+            background-size: cover;
+            background-position: center;
+            filter: blur(40px) brightness(0.6);
+            z-index: 0;
+            transform: scale(1.1);
+        }
+
+        .full-img {
+            width: 100%;
+            height: 100vh;
+            object-fit: contain;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 3rem;
+            color: white;
+            pointer-events: none;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            z-index: 10;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin: 0;
+        }
+
+        p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="blur-bg" class="background-blur"></div>
+    <img id="img" class="full-img" src="assets/rainbow_camp_vertical.png">
+    <a href="list_gradient.html" class="back-btn">Back</a>
+    <div class="overlay">
+        <h1>Camp Vibes</h1>
+        <p>Immersed in the gradient of summer days.</p>
+    </div>
+    <script>
+        // const p = new URLSearchParams(window.location.search);
+        // const src = p.get('img') || '';
+        // document.getElementById('img').src = src;
+        document.getElementById('blur-bg').style.backgroundImage = `url('assets/rainbow_camp_vertical.png')`;
+    </script>
+</body>
+
+</html>

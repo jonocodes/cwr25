@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Details - Camp Winnarainbow</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fff5f8;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            justify-content: center;
+        }
+
+        .main-bubble {
+            width: auto;
+            max-width: 400px;
+            min-height: 400px;
+            border-radius: 50px;
+            overflow: hidden;
+            border: 10px solid white;
+            box-shadow: 0 20px 50px rgba(236, 72, 153, 0.2);
+            position: relative;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 3s ease-in-out infinite alternate;
+            padding: 10px;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-20px);
+            }
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 70vh;
+            width: auto;
+            display: block;
+            border-radius: 40px;
+        }
+
+        .btn {
+            margin-top: 3rem;
+            background: #d63384;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-bubble">
+        <img id="img" src="assets/rainbow_camp_vertical.png">
+    </div>
+    <a href="list_bubble.html" class="btn">POP BACK!</a>
+    <script>
+        // const p = new URLSearchParams(window.location.search);
+        // document.getElementById('img').src = p.get('img') || '';
+    </script>
+</body>
+
+</html>

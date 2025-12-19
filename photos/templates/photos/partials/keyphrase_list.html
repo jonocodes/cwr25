@@ -1,0 +1,14 @@
+<div id="keyphrase-tags" class="keyphrase-tags">
+    {% for keyphrase in keyphrases %}
+    <span class="keyphrase-tag">
+        {{ keyphrase.phrase }}
+        <button type="button" 
+                class="remove-tag"
+                hx-post="{% url 'remove_keyphrase' picture.id keyphrase.id %}"
+                hx-target="#keyphrase-tags"
+                hx-swap="outerHTML"
+                aria-label="Remove {{ keyphrase.phrase }}">×</button>
+    </span>
+    {% endfor %}
+</div>
+

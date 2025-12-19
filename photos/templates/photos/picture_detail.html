@@ -1,0 +1,372 @@
+{% extends "photos/base.html" %}
+
+{% block title %}{{ picture.filename }} - Camp Winnarainbow Picture Archive{% endblock %}
+
+{% block head_extra %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .picture-header {
+        margin-bottom: 30px;
+    }
+    
+    .picture-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .nav-buttons {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .picture-counter {
+        font-weight: 600;
+        color: #666;
+    }
+    
+    .picture-container {
+        text-align: center;
+        margin: 30px 0;
+        background: #f8f8f8;
+        padding: 20px;
+        border-radius: 8px;
+    }
+    
+    .picture-container img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    
+    .video-container {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        height: 0;
+        overflow: hidden;
+        max-width: 800px;
+        margin: 0 auto;
+        border-radius: 8px;
+    }
+    
+    .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 8px;
+    }
+    
+    .picture-info {
+        margin: 30px 0;
+        background: #f8f8f8;
+        padding: 25px;
+        border-radius: 8px;
+    }
+    
+    .info-grid {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .info-label {
+        font-weight: 600;
+        color: #666;
+    }
+    
+    .info-value {
+        color: #333;
+    }
+    
+    .keyphrases-section {
+        margin-top: 30px;
+        border-top: 2px solid #ddd;
+        padding-top: 20px;
+    }
+    
+    .keyphrase-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 15px 0;
+    }
+    
+    .keyphrase-tag {
+        background: #e74c3c;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.9em;
+    }
+    
+    .keyphrase-edit {
+        margin-top: 20px;
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        border: 2px solid #ddd;
+    }
+    
+    .keyphrase-edit textarea {
+        min-height: 150px;
+        font-family: inherit;
+    }
+    
+    .keyphrase-edit p {
+        margin-bottom: 15px;
+        color: #666;
+        font-size: 0.95em;
+    }
+    
+    .keyphrase-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 15px 0;
+        min-height: 40px;
+    }
+    
+    .keyphrase-tag {
+        background: #e74c3c;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.2s;
+    }
+    
+    .keyphrase-tag:hover {
+        background: #c0392b;
+    }
+    
+    .remove-tag {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.3em;
+        cursor: pointer;
+        padding: 0;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: background 0.2s;
+        line-height: 1;
+    }
+    
+    .remove-tag:hover {
+        background: rgba(0, 0, 0, 0.2);
+    }
+    
+    .add-keyphrase-form {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+        align-items: center;
+    }
+    
+    .add-keyphrase-form input[type="text"] {
+        flex: 1;
+        padding: 10px 15px;
+        border: 2px solid #ddd;
+        border-radius: 25px;
+        font-size: 0.9em;
+    }
+    
+    .add-keyphrase-form button {
+        background: #e74c3c;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+    
+    .add-keyphrase-form button:hover {
+        background: #c0392b;
+    }
+    
+    .htmx-swapping {
+        opacity: 0.5;
+        transition: opacity 0.2s;
+    }
+    
+    .keyboard-shortcuts {
+        margin: 20px 0;
+        padding: 15px;
+        background: #e8f4f8;
+        border-radius: 5px;
+        font-size: 0.9em;
+    }
+    
+    .keyboard-shortcuts strong {
+        color: #3498db;
+    }
+    
+    @media (max-width: 768px) {
+        .info-grid {
+            grid-template-columns: 120px 1fr;
+            gap: 10px;
+        }
+        
+        .picture-nav {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .nav-buttons {
+            justify-content: space-between;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="picture-header">
+    <div class="picture-nav">
+        <div>
+            {% if current_index and total_results %}
+            <span class="picture-counter">
+                Photo {{ current_index }} of {{ total_results }}
+            </span>
+            {% endif %}
+        </div>
+        
+        <div class="nav-buttons">
+            {% if prev_picture %}
+            <a href="{% url 'picture_detail' prev_picture.id %}" class="button" aria-label="Previous photo">
+                ← Previous
+            </a>
+            {% else %}
+            <span class="button" style="opacity: 0.4; cursor: not-allowed;">← Previous</span>
+            {% endif %}
+            
+            <a href="{{ search_url }}" class="button-secondary button" aria-label="Back to search results">
+                ↑ Back to Results
+            </a>
+            
+            {% if next_picture %}
+            <a href="{% url 'picture_detail' next_picture.id %}" class="button" aria-label="Next photo">
+                Next →
+            </a>
+            {% else %}
+            <span class="button" style="opacity: 0.4; cursor: not-allowed;">Next →</span>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="keyboard-shortcuts">
+        <strong>Keyboard shortcuts:</strong> Use <strong>[</strong> for previous, <strong>]</strong> for next, <strong>|</strong> for back to results
+    </div>
+</div>
+
+<div class="picture-container">
+    {% if picture.is_video %}
+    <div class="video-container">
+        <iframe 
+            src="https://www.youtube.com/embed/{{ picture.youtubeid }}?autoplay=0&rel=0" 
+            allowfullscreen
+            title="Video from camp{% if picture.campyear %} {{ picture.campyear }}{% endif %}"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            frameborder="0">
+        </iframe>
+    </div>
+    {% else %}
+    <img src="{{ picture.get_photo_url }}" 
+         alt="{% if picture.credit %}Photo by {{ picture.credit }}{% else %}Camp photo{% endif %}{% if picture.campyear %} from {{ picture.campyear }}{% endif %}"
+         loading="eager">
+    {% endif %}
+</div>
+
+<div class="picture-info">
+    <h3>Details</h3>
+    
+    <div class="info-grid">
+        {% if picture.campyear %}
+        <div class="info-label">Year:</div>
+        <div class="info-value">{{ picture.campyear }}</div>
+        {% endif %}
+        
+        {% if picture.campsession %}
+        <div class="info-label">Session:</div>
+        <div class="info-value">{{ picture.campsession }}</div>
+        {% endif %}
+        
+        {% if picture.credit %}
+        <div class="info-label">Photo Credit:</div>
+        <div class="info-value">{{ picture.credit }}</div>
+        {% endif %}
+        
+        <div class="info-label">Type:</div>
+        <div class="info-value">{% if picture.is_video %}Video{% else %}Photo{% endif %}</div>
+    </div>
+    
+    <div class="keyphrases-section">
+        <h4>Keywords</h4>
+        
+        <p style="color: #666; margin: 10px 0; font-size: 0.9em;">
+            Help others find this photo by adding descriptive keywords. Click × to remove.
+        </p>
+        
+        {% include "photos/partials/keyphrase_list.html" %}
+        
+        <form class="add-keyphrase-form" 
+              hx-post="{% url 'add_keyphrase' picture.id %}"
+              hx-target="#keyphrase-tags"
+              hx-swap="outerHTML"
+              hx-on::after-request="this.reset()">
+            {% csrf_token %}
+            <input 
+                type="text" 
+                name="phrase" 
+                placeholder="Add a keyword (e.g., 'fire show', 'juggling')"
+                required
+                autocomplete="off">
+            <button type="submit">Add</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+        return; // Don't interfere with form inputs
+    }
+    
+    {% if prev_picture %}
+    if (e.key === '[') {
+        window.location.href = "{% url 'picture_detail' prev_picture.id %}";
+    }
+    {% endif %}
+    
+    {% if next_picture %}
+    if (e.key === ']') {
+        window.location.href = "{% url 'picture_detail' next_picture.id %}";
+    }
+    {% endif %}
+    
+    if (e.key === '|' || e.key === '\\') {
+        window.location.href = "{{ search_url }}";
+    }
+});
+</script>
+{% endblock %}
+

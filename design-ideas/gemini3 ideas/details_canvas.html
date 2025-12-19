@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Details - Camp Winnarainbow</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            background: #fff;
+            color: #333;
+        }
+
+        .top-line {
+            height: 3px;
+            background: linear-gradient(90deg, #ff9a9e 0%, #fecfef 20%, #eff2f9 40%, #a18cd1 60%, #fbc2eb 80%, #ff9a9e 100%);
+        }
+
+        .header {
+            padding: 2rem;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 3rem;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .back:hover {
+            color: #000;
+        }
+
+        .artwork {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 70vh;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .caption {
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta {
+            color: #999;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-line"></div>
+    <div class="header">
+        <a href="list_canvas.html" class="back">Close</a>
+    </div>
+    <div class="artwork">
+        <img id="img" src="assets/rainbow_camp_vertical.png">
+        <div class="caption">
+            <div class="title">Portrait of Summer</div>
+            <div class="meta">Camp Winnarainbow • 2025Collection</div>
+        </div>
+    </div>
+    <script>
+        // const p = new URLSearchParams(window.location.search);
+        // document.getElementById('img').src = p.get('img') || '';
+    </script>
+</body>
+
+</html>

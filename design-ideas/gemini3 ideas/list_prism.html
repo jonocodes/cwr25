@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camp Winnarainbow - Prism Concept</title>
+    <style>
+        :root {
+            --bg-color: #f9fafb;
+            --text-color: #1f2937;
+            --prism-gradient: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            background: var(--prism-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .search-container {
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1.25rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 99px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: transparent;
+            box-shadow: 0 0 0 2px white, 0 0 0 4px #a78bfa;
+            /* Soft purple ring */
+            background-image: linear-gradient(white, white), var(--prism-gradient);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+
+        /* Gallery Grid */
+        .gallery-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            aspect-ratio: 1;
+            /* Square thumbnails */
+        }
+
+        .photo-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            padding: 4px;
+            /* Border width */
+            background: var(--prism-gradient);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo-card:hover::before {
+            opacity: 1;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Loading State */
+        .loader {
+            text-align: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .loader.visible {
+            opacity: 1;
+        }
+
+        .rainbow-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid transparent;
+            border-top-color: #ff0000;
+            border-right-color: #00ff00;
+            border-bottom-color: #0000ff;
+            border-left-color: #ffff00;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Camp Winnarainbow</div>
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search thousands of photos...">
+        </div>
+        <div style="width: 100px;"></div> <!-- Spacer for balance -->
+    </header>
+
+    <div class="gallery-container">
+        <div class="gallery-grid" id="gallery">
+            <!-- Images will be injected here -->
+        </div>
+        <div class="loader" id="loader">
+            <div class="rainbow-spinner"></div>
+        </div>
+    </div>
+
+    <script>
+        const gallery = document.getElementById('gallery');
+        const loader = document.getElementById('loader');
+
+        // Image assets from local folder
+        // We'll repeat these to simulate many images
+        const baseImages = [
+            '../assets/rainbow_camp_1_1765919535349.png',
+            '../assets/rainbow_camp_2_1765919549107.png',
+            '../assets/rainbow_camp_3_1765919561816.png'
+        ];
+
+        function createPhotoCard(imgSrc, index) {
+            const card = document.createElement('div');
+            card.className = 'photo-card';
+            // Use the vertical image for the details view
+            card.onclick = () => window.location.href = `details_prism.html?img=${encodeURIComponent('assets/rainbow_camp_vertical.png')}&id=${index + 1}`;
+
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            img.alt = `Gallery Photo ${index + 1}`;
+            img.loading = 'lazy';
+
+            card.appendChild(img);
+            return card;
+        }
+
+        function loadMoreImages(count = 20) {
+            // Simulate network delay for realism
+            loader.classList.add('visible');
+
+            setTimeout(() => {
+                const currentCount = gallery.children.length;
+                for (let i = 0; i < count; i++) {
+                    // Pick a random image from our base set
+                    const randomImg = baseImages[Math.floor(Math.random() * baseImages.length)];
+                    const card = createPhotoCard(randomImg, currentCount + i);
+                    gallery.appendChild(card);
+                }
+                loader.classList.remove('visible');
+            }, 800);
+        }
+
+        // Initial load
+        loadMoreImages(24);
+
+        // Infinite Scroll
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                loadMoreImages(12);
+            }
+        }, { rootMargin: '100px' });
+
+        observer.observe(loader);
+
+        // Search functionality demo
+        const searchInput = document.querySelector('.search-input');
+        searchInput.addEventListener('input', (e) => {
+            // Just a visual demo - clear and reload randoms to "simulate" searching
+            if (e.target.value.length > 2) {
+                gallery.innerHTML = '';
+                loadMoreImages(12);
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>

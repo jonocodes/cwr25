@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camp Winnarainbow - Summer Sky Concept</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+        :root {
+            --sky-bg: #e0f2fe;
+            --cloud-white: #ffffff;
+            --sun-yellow: #fcd34d;
+            --text-main: #0c4a6e;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            /* Friendly rounded font */
+            margin: 0;
+            background-color: var(--sky-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Fun Header with Rainbow Arc */
+        header {
+            background: var(--cloud-white);
+            padding: 2rem;
+            position: relative;
+            text-align: center;
+            border-bottom-left-radius: 50% 20px;
+            border-bottom-right-radius: 50% 20px;
+            box-shadow: 0 4px 6px -1px rgba(12, 74, 110, 0.1);
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        /* Abstract rainbow in header background */
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 0%,
+                    transparent 45%,
+                    #fca5a5 46%, #fca5a5 50%,
+                    #fcd34d 51%, #fcd34d 55%,
+                    #86efac 56%, #86efac 60%,
+                    #93c5fd 61%, #93c5fd 65%,
+                    transparent 66%);
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-weight: 900;
+            font-size: 2.5rem;
+            margin: 0;
+            color: var(--text-main);
+            text-shadow: 2px 2px 0px #bae6fd;
+            letter-spacing: -0.03em;
+        }
+
+        .search-wrapper {
+            margin-top: 1.5rem;
+            display: inline-block;
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 3px solid #bae6fd;
+            border-radius: 30px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            color: var(--text-main);
+            outline: none;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: white;
+        }
+
+        .search-bar:focus {
+            transform: scale(1.02);
+            border-color: #7dd3fc;
+            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.2);
+        }
+
+        /* Bouncy Gallery */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .photo-bubble {
+            background: white;
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(12, 74, 110, 0.1);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .photo-bubble img {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 15px;
+            display: block;
+        }
+
+        .photo-bubble:hover {
+            transform: translateY(-10px) scale(1.02);
+            rotate: 2deg;
+            z-index: 5;
+            box-shadow: 0 20px 25px -5px rgba(12, 74, 110, 0.15);
+        }
+
+        /* Alternate rotation on hover for fun */
+        .photo-bubble:nth-child(even):hover {
+            rotate: -2deg;
+        }
+
+        /* Cute tag overlay */
+        .tag-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: #fff;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo-bubble:hover .tag-badge {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Clouds loader */
+        .loader-wrapper {
+            text-align: center;
+            padding: 3rem;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .loader-wrapper.visible {
+            opacity: 1;
+        }
+
+        .cloud-dot {
+            width: 15px;
+            height: 15px;
+            background: #bae6fd;
+            border-radius: 50%;
+            animation: bounce 0.6s infinite alternate;
+        }
+
+        .cloud-dot:nth-child(2) {
+            animation-delay: 0.2s;
+            background: #7dd3fc;
+        }
+
+        .cloud-dot:nth-child(3) {
+            animation-delay: 0.4s;
+            background: #38bdf8;
+        }
+
+        @keyframes bounce {
+            to {
+                transform: translateY(-15px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <h1>Camp Winnarainbow ☀️</h1>
+            <div class="search-wrapper">
+                <input type="text" class="search-bar" placeholder="Find your memories...">
+            </div>
+        </div>
+    </header>
+
+    <div class="gallery-container">
+        <div class="gallery-grid" id="gallery">
+            <!-- Content -->
+        </div>
+
+        <div class="loader-wrapper" id="loader">
+            <div class="cloud-dot"></div>
+            <div class="cloud-dot"></div>
+            <div class="cloud-dot"></div>
+        </div>
+    </div>
+
+    <script>
+        const gallery = document.getElementById('gallery');
+        const loader = document.getElementById('loader');
+
+        const baseImages = [
+            '../assets/rainbow_camp_1_1765919535349.png',
+            '../assets/rainbow_camp_2_1765919549107.png',
+            '../assets/rainbow_camp_3_1765919561816.png'
+        ];
+
+        const tags = ['FUN', 'SUMMER', 'FRIENDS', 'RAINBOW', 'SPLASH', 'SUNNY'];
+
+        function createPhotoBubble(imgSrc, index) {
+            const div = document.createElement('div');
+            div.className = 'photo-bubble';
+            div.onclick = () => window.location.href = `details_sky.html?img=${encodeURIComponent('assets/rainbow_camp_vertical.png')}&id=${index + 1}`;
+
+            // Random slight rotation for that "scrapbook" feel on load
+            const randomRot = (Math.random() - 0.5) * 3;
+            div.style.transform = `rotate(${randomRot}deg)`;
+
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            img.loading = 'lazy';
+
+            const badge = document.createElement('div');
+            badge.className = 'tag-badge';
+            badge.innerText = tags[Math.floor(Math.random() * tags.length)]; // Random tag
+
+            div.appendChild(img);
+            div.appendChild(badge);
+
+            // Reset transform on hover (handled by CSS, but need to consider inline style conflict)
+            // Actually CSS !important or simple transition override works best if we don't set inline transform on hover
+            // But for simplicity let's just leave the inline rotation since the CSS hover uses "rotate" property which composes well in modern browsers 
+            // OR we can just use a wrapper. Let's rely on modern CSS 'rotate' property vs 'transform' function property composition.
+            // Wait, 'rotate' CSS property is newer. To be safe, let's just not set inline transform for rotation if we want clean hover.
+            // Let's use a wrapper for the rotation or just skip the static rotation for now to ensure hover works cleanly in this simple demo.
+            div.style.transform = ''; // Clear it to be safe, css class handles it.
+
+            return div;
+        }
+
+        function loadMoreImages(count = 15) {
+            loader.classList.add('visible');
+            setTimeout(() => {
+                for (let i = 0; i < count; i++) {
+                    const randomImg = baseImages[Math.floor(Math.random() * baseImages.length)];
+                    const card = createPhotoBubble(randomImg, i);
+                    gallery.appendChild(card);
+                }
+                loader.classList.remove('visible');
+            }, 800);
+        }
+
+        loadMoreImages(20);
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) loadMoreImages(10);
+        }, { rootMargin: '100px' });
+        observer.observe(loader);
+
+    </script>
+
+</body>
+
+</html>
